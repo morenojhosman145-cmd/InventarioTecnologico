@@ -23,46 +23,51 @@ public class InventarioTecnologico {
         do {
 
             System.out.println(" SISTEMA DE INVENTARIO TECNOLOGICO");
-            System.out.println("1. Registrar equipo");
-            System.out.println("2. Mostrar inventario");
-            System.out.println("3. Buscar equipo por codigo");
-            System.out.println("4. Actualizar estado");
-            System.out.println("5. Contar equipos por estado");
-            System.out.println("6. Salir");
+System.out.println("1. Registrar equipo");
+System.out.println("2. Mostrar inventario");
+System.out.println("3. Buscar equipo por codigo");
+System.out.println("4. Actualizar estado");
+System.out.println("5. Contar equipos por estado");
+System.out.println("6. Eliminar equipo");
+System.out.println("7. Salir");
 
-            opcion = sistema.leerOpcion();
+opcion = sistema.leerOpcion();
 
-            switch (opcion) {
+switch (opcion) {
 
-                case 1:
-                    sistema.registrarEquipo();
-                    break;
+    case 1:
+        sistema.registrarEquipo();
+        break;
 
-                case 2:
-                    sistema.mostrarInventario();
-                    break;
+    case 2:
+        sistema.mostrarInventario();
+        break;
 
-                case 3:
-                    sistema.buscarEquipo();
-                    break;
+    case 3:
+        sistema.buscarEquipo();
+        break;
 
-                case 4:
-                    sistema.actualizarEstado();
-                    break;
+    case 4:
+        sistema.actualizarEstado();
+        break;
 
-                case 5:
-                    sistema.contarPorEstado();
-                    break;
+    case 5:
+        sistema.contarPorEstado();
+        break;
 
-                case 6:
-                    System.out.println("Gracias por utilizar el sistema.");
-                    break;
+    case 6:
+        sistema.eliminarEquipo();
+        break;
 
-                default:
-                    System.out.println("Opcion no valida.");
-            }
+    case 7:
+        System.out.println("Gracias por utilizar el sistema.");
+        break;
 
-        } while (opcion != 6);
+    default:
+        System.out.println("Opcion no valida.");
+}
+
+        } while (opcion != 7);
 
         sistema.sc.close();
     }
@@ -195,6 +200,42 @@ public class InventarioTecnologico {
         System.out.println("En mantenimiento: " + mantenimiento);
         System.out.println("Danados: " + danados);
     }
+
+    public void eliminarEquipo() {
+
+    System.out.println(" ELIMINAR EQUIPO ");
+
+    if (total == 0) {
+        System.out.println("No hay equipos registrados.");
+        return;
+    }
+
+    String codigo = leerTexto("Ingrese el codigo del equipo: ");
+
+    int indice = buscarIndice(codigo);
+
+    if (indice == -1) {
+        System.out.println("Equipo no encontrado.");
+        return;
+    }
+
+    for (int i = indice; i < total - 1; i++) {
+
+        codigos[i] = codigos[i + 1];
+
+        nombres[i] = nombres[i + 1];
+
+        detalles[i][0] = detalles[i + 1][0];
+        detalles[i][1] = detalles[i + 1][1];
+        detalles[i][2] = detalles[i + 1][2];
+
+        estados[i] = estados[i + 1];
+    }
+
+    total--;
+
+    System.out.println("Equipo eliminado correctamente.");
+}
 
     
     public int buscarIndice(String codigo) {
